@@ -1,0 +1,59 @@
+body {
+  font-family: sans-serif;
+  background-color: #f4f4f4;
+}
+
+.book-ride-section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.book-ride-section h3 {
+  margin-top: 0;
+}
+
+.book-ride-section label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.book-ride-section input[type="text"] {
+  width: calc(100% - 30px); 
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.send-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #007bff; 
+  cursor: pointer;
+}
+
+.calculate-fare-button, .book-now-button {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.calculate-fare-button {
+  margin-bottom: 10px;
+}
+
+.icon {
+  margin-right: 5px;
+}

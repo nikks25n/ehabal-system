@@ -1,0 +1,300 @@
+body {
+  font-family: sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+}
+
+header {
+  background-color: #007bff;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: flex-end;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+}
+
+.header-logo {
+  height: 40px;
+}
+
+.header-content h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.header-content nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.dashboard-header {
+  padding: 20px;
+}
+
+.dashboard-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.dashboard-nav button {
+  background-color: #f0f0f0;
+  color: #333;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 0 5px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.dashboard-nav button:hover {
+  background-color: #d0d0d0;
+}
+
+.dashboard-nav button.clicked {
+  background-color: #007bff;
+  color: white;
+}
+
+.main-content {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.module-container {
+  flex: 1;
+}
+
+.module {
+  background-color: white;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.module label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.module input[type="text"] {
+  width: calc(100% - 30px);
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.send-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #007bff;
+  cursor: pointer;
+}
+
+.calculate-fare-button, .book-now-button {
+  background-color: #e0e0e0;
+  color: #333;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.calculate-fare-button:hover, .book-now-button:hover {
+  background-color: #d0d0d0;
+}
+
+.calculate-fare-button .icon {
+  margin-right: 5px;
+}
+
+.map-section {
+  flex: 1;
+}
+
+.map-container {
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 5px;
+}
+
+/* Service area map adjustments */
+.service-area-map {
+  margin-top: 20px;
+  text-align: center;
+}
+
+#map {
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+/* ===================== */
+/* Sidebar styles & swing */
+/* ===================== */
+#profileSidebar {
+  position: fixed;
+  top: 0;
+  left: -300px;          /* hidden by default */
+  width: 300px;
+  height: 100%;
+  background-color: #f4f4f4;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+  overflow-y: auto;
+  transition: left 0.3s ease; /* smooth swing */
+  z-index: 1000;
+  padding: 20px;
+}
+
+#profileSidebar.active {
+  left: 0; /* slide in */
+}
+
+/* Sidebar inner content */
+#profileSidebar h2 {
+  margin-top: 0;
+}
+
+#profileSidebar span {
+  display: block;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+#profileSidebar input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+#profileSidebar button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#profileSidebar button:hover {
+  background-color: #0056b3;
+}
+/* Profile Sidebar */
+#profileSidebar {
+  position: fixed;
+  top: 0;
+  left: -300px; /* hidden by default */
+  width: 300px;
+  height: 100%;
+  background-color: #f4f4f4;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  z-index: 1000;
+  padding: 20px;
+}
+
+#profileSidebar.active {
+  left: 0; /* slide in */
+}
+
+#profileSidebar h2 {
+  margin-top: 0;
+}
+
+#profileSidebar span {
+  display: block;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+#profileSidebar input {
+  width: 90%;
+  padding: 5px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+#profileSidebar button {
+  padding: 8px 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#profileSidebar button:hover {
+  background-color: #0056b3;
+}
+/* Profile sidebar on the RIGHT */
+#profileSidebar {
+  position: fixed;
+  top: 50px; /* below header */
+  right: -350px; /* hidden initially */
+  width: 300px;
+  background: #fff;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+  padding: 20px;
+  border-radius: 8px 0 0 8px;
+  z-index: 999;
+  transition: right 0.3s ease;
+}
+
+/* Optional: profile content styling */
+#profileSidebar h3 { margin-top: 0; }
+#profileSidebar span { display: block; margin-bottom: 10px; cursor: pointer; }
+#profileSidebar button { margin-top: 10px; width: 100%; padding: 8px; border-radius: 5px; cursor: pointer; }
+nsition: left 0.3s ease;
+}
+
+/* Optional: style profile fields */
+#profileSidebar h3 { margin-top: 0; }
+#profileSidebar span { display: block; margin-bottom: 10px; cursor: pointer; }

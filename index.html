@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Removed base tag that broke relative image paths when loading remotely -->
+  <!-- <base href="file:///android_asset/www/"> -->
+  <link rel="icon" href="motor_logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Habal-Habal</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d6efd;
+      color: white;
+    }
+
+    header {
+      padding: 10px 20px;
+      background-color: #0b5ed7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header img.logo {
+      height: 70px;
+      width: auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 40px 20px;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+      text-align: left;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .blue-button {
+      background-color: #ffffff;
+      color: #0d6efd;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px 5px 0 0;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .blue-button:hover {
+      background-color: #e6e6e6;
+    }
+
+    #becomeDriverBtn {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    #becomeDriverBtn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      color: #333;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 300px;
+      border-radius: 8px;
+    }
+
+    .close {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button[type="submit"] {
+      background-color: #007bff;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    .alert {
+      padding: 10px;
+      background-color: #f44336;
+      color: white;
+      text-align: center;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #0b5ed7;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Added onerror fallback to show text if image missing -->
+    <img src="motor_logo.png" alt="Motor Logo" class="logo" onerror="this.replaceWith(document.createTextNode('Logo missing'));" />
+    <h1>E-Habal-Habal</h1>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Fast and Reliable Motorcycle Rides</h2>
+        <p>Book a motorcycle ride within Pili, Linaban, and Guintas. Available daily from 4:00 AM to 10:00 PM.</p>
+        <button id="bookRideBtn" class="blue-button">Book a Ride</button>
+        <button id="becomeDriverBtn" class="blue-button">Become a Driver</button>
+      </div>
+      <div class="hero-image">
+        <img src="motorcycle.jpg" alt="Motorcycle Ride" onerror="this.style.display='none';" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Passenger Login Modal -->
+  <div id="passengerLoginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closePassengerLogin">&times;</span>
+      <h3>Passenger Login</h3>
+      <form id="passengerLoginForm">
+        <label for="passengerUsername">Username</label>
+        <input type="text" id="passengerUsername" required />
+        <label for="passengerPassword">Password</label>
+        <input type="password" id="passengerPassword" required />
+        <button type="submit">Login</button>
+        <div id="loginError" class="alert" style="display: none;"></div>
+      </form>
+      <p style="text-align:center; margin-top:10px;">
+        Don't have an account? <a href="#" id="passengerShowSignup">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+  <div id="passengerSignupModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closePassengerSignup">&times;</span>
+      <h3>Passenger Signup</h3>
+      <form id="passengerSignupForm">
+        <input type="text" id="signupFullName" placeholder="Full Name" required />
+        <input type="text" id="signupContact" placeholder="Contact Number" required />
+        <input type="text" id="signupAddress" placeholder="Address" required />
+        <input type="text" id="signupUsername" placeholder="Username" required />
+        <input type="password" id="signupPassword" placeholder="Password" required />
+        <button type="submit">Sign Up</button>
+        <div id="signupError" class="alert" style="display:none;"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="driverLoginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeDriverLogin">&times;</span>
+      <h3>Driver Login</h3>
+      <form id="driverLoginForm">
+        <label for="driverUsername">Username</label>
+        <input type="text" id="driverUsername" required />
+        <label for="driverPassword">Password</label>
+        <input type="password" id="driverPassword" required />
+        <button type="submit">Login</button>
+        <div id="driverLoginError" class="alert" style="display: none;"></div>
+      </form>
+      <p style="text-align:center; margin-top:10px;">
+        Don't have an account? <a href="#" id="driverShowSignup">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+
+  <div id="driverSignupModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeDriverSignup">&times;</span>
+      <h3>Driver Signup</h3>
+      <form id="driverSignupForm">
+        <input type="text" id="driverFullName" placeholder="Full Name" required />
+        <input type="text" id="driverContact" placeholder="Contact Number" required />
+        <input type="text" id="driverAddress" placeholder="Address" required />
+        <input type="text" id="driverSignupUsername" placeholder="Username" required />
+        <input type="password" id="driverSignupPassword" placeholder="Password" required />
+        <button type="submit">Sign Up</button>
+        <div id="driverSignupError" class="alert" style="display: none;"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 E-Habal-Habal. All rights reserved.
+  </footer>
+
+  <script>
+    function showModal(modal) {
+      modal.style.display = "block";
+    }
+    function hideModal(modal) {
+      modal.style.display = "none";
+    }
+
+  
+    const bookRideBtn = document.getElementById("bookRideBtn");
+    const passengerLoginModal = document.getElementById("passengerLoginModal");
+    const passengerSignupModal = document.getElementById("passengerSignupModal");
+    const closePassengerLogin = document.getElementById("closePassengerLogin");
+    const closePassengerSignup = document.getElementById("closePassengerSignup");
+    const showSignupLink = document.getElementById("passengerShowSignup");
+    const loginError = document.getElementById("loginError");
+    const signupError = document.getElementById("signupError");
+
+    bookRideBtn.addEventListener("click", () => showModal(passengerLoginModal));
+    closePassengerLogin.addEventListener("click", () => {
+      hideModal(passengerLoginModal);
+      loginError.style.display = "none";
+    });
+    closePassengerSignup.addEventListener("click", () => hideModal(passengerSignupModal));
+    showSignupLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      hideModal(passengerLoginModal);
+      showModal(passengerSignupModal);
+    });
+
+    document.getElementById("passengerSignupForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const data = new URLSearchParams({
+        fullname: document.getElementById("signupFullName").value,
+        contact: document.getElementById("signupContact").value,
+        address: document.getElementById("signupAddress").value,
+        username: document.getElementById("signupUsername").value,
+        password: document.getElementById("signupPassword").value
+      });
+
+      fetch("passenger_signup.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: data.toString()
+      }).then(res => res.text()).then(data => {
+        if (data.trim() === "success") {
+          hideModal(passengerSignupModal);
+          showModal(passengerLoginModal);
+        } else {
+          signupError.textContent = data;
+          signupError.style.display = "block";
+        }
+      }).catch(() => {
+        signupError.textContent = "Signup failed. Try again.";
+        signupError.style.display = "block";
+      });
+    });
+
+    document.getElementById("passengerLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const username = document.getElementById("passengerUsername").value;
+      const password = document.getElementById("passengerPassword").value;
+      fetch("passenger_login.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+      }).then(res => res.json()).then(data => {
+        if (data.success) {
+          window.location.href = "passenger_dashboard.php";
+        } else {
+          loginError.textContent = data.message || "Login failed.";
+          loginError.style.display = "block";
+        }
+      }).catch(() => {
+        loginError.textContent = "Login failed. Try again.";
+        loginError.style.display = "block";
+      });
+    });
+
+  
+    const becomeDriverBtn = document.getElementById("becomeDriverBtn");
+    const driverLoginModal = document.getElementById("driverLoginModal");
+    const driverSignupModal = document.getElementById("driverSignupModal");
+    const closeDriverLogin = document.getElementById("closeDriverLogin");
+    const closeDriverSignup = document.getElementById("closeDriverSignup");
+    const driverShowSignup = document.getElementById("driverShowSignup");
+    const driverLoginError = document.getElementById("driverLoginError");
+    const driverSignupError = document.getElementById("driverSignupError");
+
+    becomeDriverBtn.addEventListener("click", () => showModal(driverLoginModal));
+    closeDriverLogin.addEventListener("click", () => {
+      hideModal(driverLoginModal);
+      driverLoginError.style.display = "none";
+    });
+    closeDriverSignup.addEventListener("click", () => hideModal(driverSignupModal));
+    driverShowSignup.addEventListener("click", (e) => {
+      e.preventDefault();
+      hideModal(driverLoginModal);
+      showModal(driverSignupModal);
+    });
+
+    document.getElementById("driverSignupForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const data = new URLSearchParams({
+        full_name: document.getElementById("driverFullName").value,
+        contact: document.getElementById("driverContact").value,
+        address: document.getElementById("driverAddress").value,
+        username: document.getElementById("driverSignupUsername").value,
+        password: document.getElementById("driverSignupPassword").value
+      });
+
+      fetch("driver_signup.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: data.toString()
+      }).then(res => res.text()).then(data => {
+        if (data.trim().startsWith("<pre")) {
+          // Remove debug output if present
+          const success = data.trim().endsWith("success");
+          if (success) {
+            hideModal(driverSignupModal);
+            showModal(driverLoginModal);
+          } else {
+            driverSignupError.textContent = data.replace(/<pre[\s\S]*<\/pre>/, '').trim();
+            driverSignupError.style.display = "block";
+          }
+        } else if (data.trim() === "success") {
+          hideModal(driverSignupModal);
+          showModal(driverLoginModal);
+        } else {
+          driverSignupError.textContent = data;
+          driverSignupError.style.display = "block";
+        }
+      }).catch(() => {
+        driverSignupError.textContent = "Signup failed. Try again.";
+        driverSignupError.style.display = "block";
+      });
+    });
+
+    document.getElementById("driverLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const username = document.getElementById("driverUsername").value;
+      const password = document.getElementById("driverPassword").value;
+      fetch("driver_login.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+      }).then(res => res.text()).then(data => {
+        if (data.trim() === "success") {
+          window.location.href = "driver_dashboard.php";
+        } else {
+          driverLoginError.textContent = data;
+          driverLoginError.style.display = "block";
+        }
+      }).catch(() => {
+        driverLoginError.textContent = "Login failed. Try again.";
+        driverLoginError.style.display = "block";
+      });
+    });
+  </script>
+  <script>
+    // Image diagnostics: if motorcycle image fails, show notice
+    document.addEventListener('DOMContentLoaded', () => {
+      const moto = document.querySelector('.hero-image img');
+      if (!moto) return;
+      if (moto.complete && moto.naturalWidth === 0) showMotoWarning();
+      moto.addEventListener('error', showMotoWarning);
+      function showMotoWarning(){
+        if (document.getElementById('moto-missing-msg')) return;
+        const msg = document.createElement('div');
+        msg.id='moto-missing-msg';
+        msg.style.cssText='margin:10px;padding:12px;background:#ffcc00;color:#222;border-radius:6px;font-weight:bold;';
+        msg.textContent='Motorcycle image not found. Ensure motorcycle.jpg exists in server folder C:/xampp2/htdocs/habal/.';
+        document.querySelector('.hero-image').appendChild(msg);
+      }
+    });
+  </script>
+</body>
+</html>

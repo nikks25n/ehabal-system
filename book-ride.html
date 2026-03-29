@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book a Ride</title>
+<link rel="stylesheet" href="book-ride.css">
+<style>
+  .book-ride-section {
+    width: 300px; 
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  .book-ride-section h3 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .book-ride-section label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .book-ride-section input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  .send-icon {
+    font-size: 18px;
+    float: right;
+    margin-top: 5px;
+    cursor: pointer;
+  }
+  .calculate-fare-button, .book-now-button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .calculate-fare-button:hover, .book-now-button:hover {
+    background-color: #0056b3;
+  }
+  .payment-options {
+    margin-top: 20px;
+  }
+  .payment-options label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .payment-options input[type="radio"] {
+    margin-right: 5px;
+  }
+  .error-message {
+    color: red;
+    margin-top: 10px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <section class="book-ride-section">
+    <h3>Book a Ride</h3>
+    <div>
+      <label for="pickup">Pickup Location:</label>
+      <input type="text" id="pickup" placeholder="Enter pickup location" required>
+      <span class="send-icon">&#9208;</span>
+    </div>
+    <div>
+      <label for="destination">Destination:</label>
+      <input type="text" id="destination" placeholder="Enter your destination" required>
+    </div>
+    <button class="calculate-fare-button">
+      <span class="icon">&#128204;</span>Calculate Fare
+    </button>
+    <div class="payment-options">
+      <label>
+        <input type="radio" name="payment" value="online" checked> Online Payment (GCash, etc.)
+      </label>
+      <label>
+        <input type="radio" name="payment" value="in-person"> Cash on Delivery (Meet-up)
+      </label>
+    </div>
+    <button class="book-now-button" id="bookNowBtn">Book Now</button>
+    <div id="bookingResult" class="error-message" style="display: none;"></div>
+  </section>
+
+  <script>
+    const bookNowButton = document.getElementById("bookNowBtn");
+    bookNowButton.addEventListener('click', () => {
+      const pickup = document.getElementById("pickup").value;
+      const destination = document.getElementById("destination").value;
+      const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+      const bookingResult = document.getElementById("bookingResult");
+
+      if (!pickup || !destination) {
+        bookingResult.textContent = "Please fill in pickup and destination.";
+        bookingResult.style.display = "block";
+        return;
+      }
+
+      bookingResult.style.display = "none"; 
+
+      
+      fetch('/bookRide', { 
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ pickup, destination, paymentMethod })
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        alert(`Ride booked successfully! Booking ID: ${data.bookingId}`);
+      })
+      .catch(error => {
+        bookingResult.textContent = "Error booking ride. Please try again later.";
+        bookingResult.style.display = "block";
+        console.error('Error:', error);
+      });
+
+    });
+  </script>
+</body>
+</html>

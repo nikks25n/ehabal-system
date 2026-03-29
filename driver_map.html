@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Driver Map</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { padding: 10px 16px; background: #007bff; color: #fff; }
+    #map { width: 100%; height: calc(100vh - 60px); }
+    .info { padding: 10px 16px; }
+    .btn-clean { padding: 8px 12px; background: #eee; border-radius: 6px; display: inline-block; text-decoration: none; color: #333; }
+  </style>
+</head>
+<body>
+  <header>
+    <h3 style="margin:0;">Driver Map</h3>
+  </header>
+  <div class="info">
+    <a href="passenger_dashboard.php" class="btn-clean">Back to Dashboard</a>
+  </div>
+  <div id="map">Loading map...</div>
+  <script>
+    // Read ride_id from query string
+    const params = new URLSearchParams(location.search);
+    const rideId = parseInt(params.get('ride_id') || '0');
+    const mapDiv = document.getElementById('map');
+
+    if (!rideId) {
+      mapDiv.innerHTML = 'No ride_id provided.';
+    } else {
+      // Fetch simplified path points or last known location for this ride
+      fetch(`api/get_driver_path.php?ride_request_id=${encodeURIComponent(rideId)}`, { cache: 'no-store' })
+        .then(r => r.json())
+        .then(data => {
+          if (!data || data.success !== true) {
+            mapDiv.innerHTML = 'No location data available for this ride.';
+            return;
+          }
+          // Basic rendering: if we have a last point, show a link to Google Maps; otherwise list points.
+          const points = Array.isArray(data.points) ? data.points : [];
+          if (points.length === 0) {
+            if (data.last && data.last.lat && data.last.lng) {
+              const url = `https://www.google.com/maps?q=${data.last.lat},${data.last.lng}`;
+              mapDiv.innerHTML = `<p>Last known driver location: (${data.last.lat}, ${data.last.lng})</p><p><a href="${url}" target="_blank">Open in Google Maps</a></p>`;
+            } else {
+              mapDiv.innerHTML = 'No location data available for this ride.';
+            }
+            return;
+          }
+          // If points exist, show the first and last and a link to open a map (simple variant)
+          const first = points[0];
+          const last = points[points.length - 1];
+          const url = `https://www.google.com/maps/dir/${first.lat},${first.lng}/${last.lat},${last.lng}`;
+          mapDiv.innerHTML = `<p>Path points: ${points.length}</p><p>Start: (${first.lat}, ${first.lng})<br/>End: (${last.lat}, ${last.lng})</p><p><a href="${url}" target="_blank">Open route in Google Maps</a></p>`;
+        })
+        .catch(e => {
+          console.error(e);
+          mapDiv.innerHTML = 'Error loading map data.';
+        });
+    }
+  </script>
+</body>
+</html>
+
